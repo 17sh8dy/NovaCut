@@ -32,12 +32,14 @@ export const NOVA_APPS: NovaProduct[] = [
   { id: 'nova-cut', label: 'Nova Cut', tagline: 'Create and edit', icon: Scissors, kind: 'app' },
   { id: 'replay-gg', label: 'Replay.GG', tagline: 'Record and clip gameplay', icon: Gamepad2, kind: 'app' },
   { id: 'atlas', label: 'Atlas', tagline: 'Your desktop assistant', icon: Sparkles, kind: 'app' },
+  { id: 'vexa', label: 'Vexa', tagline: 'Browse the web', icon: Globe, kind: 'app' },
   { id: 'nova-games', label: 'Nova Games', tagline: 'Coming soon', icon: Gamepad2, kind: 'soon' },
 ];
 
 export const NOVA_SITES: NovaProduct[] = [
   { id: 'nova-help', label: 'Nova.Help', tagline: 'Support and guides', icon: LifeBuoy, kind: 'site' },
   { id: 'atlas-site', label: 'Atlas Website', tagline: 'Download and learn about Atlas', icon: Sparkles, kind: 'site' },
+  { id: 'vexa-site', label: 'Vexa Website', tagline: 'Download and learn about Vexa', icon: Globe, kind: 'site' },
   { id: 'nova', label: 'Nova', tagline: 'The Nova home page', icon: Globe, kind: 'site' },
   { id: 'nova-legal', label: 'Nova Legal', tagline: 'Terms and privacy', icon: FileText, kind: 'site' },
   { id: 'nova-review', label: 'Nova.Review', tagline: 'Reviews and suggestions', icon: Star, kind: 'site' },

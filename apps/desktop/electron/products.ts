@@ -47,12 +47,16 @@ const TARGETS: Record<string, Target> = {
   'atlas-site': { kind: 'site', url: 'https://atlas-website.shadylabs.workers.dev/' },
   'nova-legal': { kind: 'site', url: 'https://nova-legal.shadylabs.workers.dev/' },
   'nova-review': { kind: 'site', url: 'https://nova-review.shadylabs.workers.dev/' },
+  'vexa-site': { kind: 'site', url: 'https://vexa.shadylabs.workers.dev/' },
   // Apps.
   'replay-gg': { kind: 'app', names: ['Replay.gg', 'Replay.GG'], getUrl: 'https://replay-gg-site.shadylabs.workers.dev/' },
   atlas: { kind: 'app', names: ['Atlas'], getUrl: 'https://atlas-website.shadylabs.workers.dev/' },
+  vexa: { kind: 'app', names: ['Vexa'], getUrl: 'https://vexa.shadylabs.workers.dev/' },
 };
 
 const norm = (s: string): string => s.toLowerCase().replace(/[^a-z0-9]/g, '');
+/** "Vexa 0.5.5" -> "Vexa". Only a trailing version number is removed. */
+const withoutVersion = (s: string): string => s.replace(/\s+v?\d+(?:\.\d+)+\s*$/i, '');
 
 const UNINSTALL_KEYS = [
   'HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Uninstall',
@@ -99,7 +103,8 @@ async function searchHive(key: string, names: string[]): Promise<string | null> 
     const field = (name: string): string | undefined =>
       new RegExp(`^\\s+${name}\\s+REG_\\w+\\s+(.*)$`, 'mi').exec(block)?.[1]?.trim();
     const displayName = field('DisplayName');
-    if (!displayName || !wanted.includes(norm(displayName))) continue;
+    // Installers often add the version ("Vexa 0.5.5", "Replay.gg 0.5.4"): match with or without it.
+    if (!displayName || !(wanted.includes(norm(displayName)) || wanted.includes(norm(withoutVersion(displayName))))) continue;
     const exe = iconExe(field('DisplayIcon')) ?? exeInFolder(field('InstallLocation') ?? '', names);
     if (exe) return exe;
   }
