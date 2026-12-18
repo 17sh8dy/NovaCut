@@ -3,6 +3,7 @@ import { useStore, useAppStore } from '../state/context.js';
 import type { PanelId } from '../state/store.js';
 import { Panel } from '../components/primitives/index.js';
 import { MediaLibrary } from './MediaLibrary.js';
+import { CaptionsPanel } from './CaptionsPanel.js';
 import { EffectsPanel, FiltersPanel, TransitionsPanel, TextPanel, PlaceholderPanel } from './BrowserPanels.js';
 
 const RAIL: { id: PanelId; label: string; icon: typeof FolderOpen }[] = [
@@ -59,9 +60,7 @@ export function BrowserPanel() {
       {active === 'audio' && (
         <PlaceholderPanel title="Audio Library" hint="Background music & sound effects live here" />
       )}
-      {active === 'captions' && (
-        <PlaceholderPanel title="Captions" hint="Auto-generate and SRT import aren't built yet" />
-      )}
+      {active === 'captions' && <CaptionsPanel />}
     </Panel>
   );
 }

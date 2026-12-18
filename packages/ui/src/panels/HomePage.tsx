@@ -24,6 +24,7 @@ import {
   RotateCcw,
   ArrowRight,
   Plus,
+  Palette,
 } from 'lucide-react';
 import { isStillFile, type ImportedFile, type RecentProject } from '@opencut/core';
 import { useAppStore, useStore } from '../state/context.js';
@@ -42,12 +43,12 @@ const TIPS = [
 ];
 
 const WHATS_NEW = [
-  '125 new GL transitions, with adjustable settings and a searchable browser.',
+  'Paint Studio: a new workspace for painting, illustration, textures and frame-by-frame animation.',
+  'Paint seamless textures in Tile mode and export PBR maps (normal, height, roughness, AO).',
+  'Captions: import SRT or VTT subtitles, restyle them, edit them, and export SRT.',
+  'The product switcher now links to the Nova Cut and Replay.GG websites.',
+  '125 GL transitions, with adjustable settings and a searchable browser.',
   'Drag titles right in the preview to move them anywhere, with centre snapping.',
-  'Clips no longer override each other — they move to a free track or a new one.',
-  'Select several clips and drag them together as a group.',
-  'Faster, smoother playback at high speeds, plus a Preview quality setting.',
-  'Auto Ripple, still images on the video timeline, and update checks.',
 ];
 
 type WsStatus = 'live' | 'soon' | 'future';
@@ -84,6 +85,16 @@ const WORKSPACES: Workspace[] = [
     // chose. (It used a fixed label blue, so it stayed blue whatever the accent was.)
     // Nova's purple, so the two live workspaces read as a pair rather than twins.
     accent: 'var(--label-purple)',
+    status: 'live',
+  },
+  {
+    id: 'paint',
+    // Photo edits pictures that exist; Paint starts from a blank canvas. Same rule as above: say
+    // what you'd make in here.
+    icon: Palette,
+    title: 'Paint Studio',
+    desc: 'Paint, illustrate, animate and make game textures.',
+    accent: 'var(--label-orange)',
     status: 'live',
   },
   // GIF Editor, Audio Editor and Design Studio were removed from the launcher on 2026-07-22.
@@ -216,6 +227,7 @@ export function HomePage() {
   const selectWorkspace = (ws: Workspace) => {
     if (ws.id === 'video') openVideoEditor();
     else if (ws.id === 'photo') store.getState().setView('photo');
+    else if (ws.id === 'paint') store.getState().setView('paint');
   };
 
   return (
@@ -447,6 +459,17 @@ function WorkspacePreview({ id }: { id: string }) {
           <i />
           <i />
         </div>
+      </div>
+    );
+  }
+  if (id === 'paint') {
+    return (
+      <div className="oc-ws-prev oc-ws-prev--paint" aria-hidden="true">
+        <svg viewBox="0 0 120 70" preserveAspectRatio="xMidYMid meet">
+          <path d="M10 52 C 28 18, 46 62, 64 30 S 100 20, 110 44" fill="none" stroke="var(--label-orange)" strokeWidth="7" strokeLinecap="round" opacity="0.9" />
+          <path d="M16 60 C 40 44, 70 66, 104 54" fill="none" stroke="var(--accent)" strokeWidth="4" strokeLinecap="round" opacity="0.7" />
+          <circle cx="92" cy="16" r="7" fill="var(--label-yellow)" opacity="0.85" />
+        </svg>
       </div>
     );
   }

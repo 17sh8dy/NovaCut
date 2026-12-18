@@ -19,6 +19,7 @@ export * from './commands/history.js';
 export * from './commands/mutations.js';
 export * from './commands/timelineCommands.js';
 export * from './commands/placement.js';
+export * from './commands/captionCommands.js';
 
 // Effects / transitions / filters / animations
 export * from './model/clipGeometry.js';
@@ -35,6 +36,7 @@ export * from './effects/textEffects.js';
 // IO / platform
 export * from './io/platform.js';
 export * from './io/serializer.js';
+export * from './io/subtitles.js';
 
 // Export
 export * from './export/presets.js';

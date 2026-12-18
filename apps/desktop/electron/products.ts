@@ -48,6 +48,8 @@ const TARGETS: Record<string, Target> = {
   'nova-legal': { kind: 'site', url: 'https://nova-legal.shadylabs.workers.dev/' },
   'nova-review': { kind: 'site', url: 'https://nova-review.shadylabs.workers.dev/' },
   'vexa-site': { kind: 'site', url: 'https://vexa.shadylabs.workers.dev/' },
+  'nova-cut-site': { kind: 'site', url: 'https://nova-cut-site.shadylabs.workers.dev/' },
+  'replay-gg-site': { kind: 'site', url: 'https://replay-gg-site.shadylabs.workers.dev/' },
   // Apps.
   'replay-gg': { kind: 'app', names: ['Replay.gg', 'Replay.GG'], getUrl: 'https://replay-gg-site.shadylabs.workers.dev/' },
   atlas: { kind: 'app', names: ['Atlas'], getUrl: 'https://atlas-website.shadylabs.workers.dev/' },

@@ -30,6 +30,7 @@ import { ProjectSettingsDialog } from './panels/ProjectSettingsDialog.js';
 import { SettingsDialog } from './panels/SettingsDialog.js';
 import { HomePage } from './panels/HomePage.js';
 import { PhotoEditor } from './panels/PhotoEditor.js';
+import { PaintEditor } from './panels/PaintEditor.js';
 
 import './theme/global.css';
 import './components/primitives/primitives.css';
@@ -61,6 +62,12 @@ function AppRoot() {
       <div className="oc-view" key={view}>
         {view === 'home' && <HomePage />}
         {view === 'photo' && <PhotoWorkspace />}
+        {view === 'paint' && (
+          <>
+            <PaintEditor />
+            <Toast />
+          </>
+        )}
         {view === 'editor' && (
           <PlaybackProvider>
             <EditorLayout />

@@ -277,6 +277,12 @@ export interface Track {
   solo: boolean;
   height: number; // UI row height in px
   color?: ClipLabel;
+  /**
+   * What the track is FOR, when that is more than "holds clips". 'captions' marks a track made by
+   * the Captions panel, so re-importing can replace it and "Export SRT" knows which text clips are
+   * subtitles rather than titles. Optional and additive: older projects simply have none.
+   */
+  role?: 'captions';
 }
 
 // ─────────────────────────────────────────────────────────────────────────────

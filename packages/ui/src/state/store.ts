@@ -66,7 +66,7 @@ export const MAX_PPS = 400;
 
 export type DialogId = 'export' | 'projectSettings' | 'newProject' | 'shortcuts' | 'settings' | null;
 /** Which top-level screen is showing: the Home launcher, or one of the editor workspaces. */
-export type AppView = 'home' | 'editor' | 'photo';
+export type AppView = 'home' | 'editor' | 'photo' | 'paint';
 
 export interface ImportProgress {
   total: number;

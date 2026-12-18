@@ -680,6 +680,16 @@
 .oc-ws-prev__layers i:first-child {
   background: color-mix(in srgb, var(--ws-accent) 55%, transparent);
 }
+.oc-ws-prev--paint {
+  display: grid;
+  place-items: center;
+  padding: 8px;
+  background: color-mix(in srgb, var(--ws-accent) 6%, var(--canvas));
+}
+.oc-ws-prev--paint svg {
+  width: 100%;
+  height: 100%;
+}
 .oc-ws-prev--ai {
   display: grid;
   place-items: center;
@@ -688,9 +698,9 @@
   border-style: dashed;
 }
 
-/* Three equal columns; the animation wrappers and the cards both fill their cell. */
+/* Four equal columns; the animation wrappers and the cards both fill their cell. */
 .oc-workspaces {
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 16px;
 }
 .oc-workspaces > * {
@@ -701,8 +711,8 @@
   width: 100%;
   min-height: 0;
 }
-@media (max-width: 900px) {
+@media (max-width: 1040px) {
   .oc-workspaces {
-    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
   }
 }
