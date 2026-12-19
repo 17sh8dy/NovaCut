@@ -176,6 +176,12 @@ export const SETTINGS: SettingDef[] = [
     desc: 'Looks for a new release in the background and asks before downloading. Installed builds only.',
     keywords: 'update upgrade version release auto',
   },
+  {
+    id: 'checkUpdatesNow', category: 'General', group: 'Updates', control: 'action', status: 'live',
+    actionLabel: 'Check now', label: 'Check for updates',
+    desc: 'Looks for a new release right away. Also in the Help menu.',
+    keywords: 'update upgrade version release check now manual latest',
+  },
 
   // ── Interface ──────────────────────────────────────────────────────────────
   {

@@ -20,6 +20,7 @@
 
 import { app, BrowserWindow, Menu, shell, dialog, type MenuItemConstructorOptions } from 'electron';
 import { CH } from './ipc-types.js';
+import { checkForUpdatesNow } from './updater.js';
 
 const isMac = process.platform === 'darwin';
 
@@ -100,6 +101,7 @@ function submenus(): Record<MenuId, MenuItemConstructorOptions[]> {
       // openExternal, not openPath: this must hand the invite to the user's browser/Discord app.
       { label: 'Join the Discord', click: () => void shell.openExternal(DISCORD_INVITE) },
       { type: 'separator' },
+      { label: 'Check for Updates…', click: () => void checkForUpdatesNow() },
       { label: 'Open App Data Folder', click: () => void shell.openPath(app.getPath('userData')) },
       {
         label: 'About Nova Cut',

@@ -14,6 +14,7 @@ import { createReadStream, existsSync } from 'node:fs';
 import { stat } from 'node:fs/promises';
 import { Readable } from 'node:stream';
 import { registerHandlers, disposeHandlers } from './handlers.js';
+import { setUpdateCloser } from './updater.js';
 import { buildMenu } from './menu.js';
 import { loadWindowState, trackWindowState } from './window-state.js';
 import { readStartupPrefs } from './settings-host.js';
@@ -178,6 +179,8 @@ app.on('open-file', (event, path) => {
 let unsaved = { dirty: false, name: 'Untitled Project' };
 /** Set once the user has answered the guard, so the follow-up close isn't intercepted again. */
 let allowClose = false;
+/** Runs once the window has really closed; cleared if the person cancels at the guard. */
+let afterClose: (() => void) | null = null;
 
 /**
  * The window's pre-render background — the colour on screen between the frame appearing and the
@@ -328,7 +331,10 @@ function createWindow(): void {
       cancelId: 2,
       noLink: true,
     });
-    if (response === 2) return; // Cancel
+    if (response === 2) {
+      afterClose = null; // Cancel
+      return;
+    }
     if (response === 1) {
       allowClose = true;
       win.close();
@@ -342,6 +348,9 @@ function createWindow(): void {
 
   win.on('closed', () => {
     mainWindow = null;
+    const next = afterClose;
+    afterClose = null;
+    next?.();
   });
 
   // electron-vite exposes the dev server URL here; production loads the built file.
@@ -397,10 +406,20 @@ if (gotLock) {
       },
       // The renderer finished (or skipped) the save the quit guard asked for.
       onSaveComplete: (saved) => {
-        if (!saved) return; // save dialog cancelled — stay open
+        if (!saved) {
+          afterClose = null; // save dialog cancelled — stay open
+          return;
+        }
         allowClose = true;
         mainWindow?.close();
       },
+    });
+    // Close the window rather than quit: `before-quit` lifts the unsaved-changes guard, so a quit
+    // would restart into the update without asking about unsaved work.
+    setUpdateCloser((install) => {
+      if (!mainWindow) return install();
+      afterClose = install;
+      mainWindow.close();
     });
     buildMenu();
     createWindow();

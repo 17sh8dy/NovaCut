@@ -514,6 +514,9 @@ function ActionButton({ def }: { def: Extract<SettingDef, { control: 'action' }>
         s.notify('Recent projects cleared', 'success');
       } else if (def.id === 'openDataDir') {
         await s.bridge.openDataFolder?.();
+      } else if (def.id === 'checkUpdatesNow') {
+        if (s.bridge.checkForUpdatesNow) await s.bridge.checkForUpdatesNow();
+        else s.notify('Updates are only available in the desktop app', 'error');
       }
     } finally {
       setBusy(false);
@@ -575,7 +578,7 @@ function InfoValue({ id }: { id: string }) {
   if (id === 'telemetry') {
     return (
       <span className="oc-setting-value oc-setting-value--good">
-        None collected — Nova Cut has no analytics, crash reporting or network calls.
+        None collected — Nova Cut has no analytics or crash reporting.
       </span>
     );
   }

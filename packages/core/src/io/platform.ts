@@ -202,6 +202,8 @@ export interface PlatformBridge {
   setLaunchOnStartup?(enabled: boolean): Promise<void>;
   /** Check for new releases in the background (installed builds only); asks before downloading. */
   setCheckForUpdates?(enabled: boolean, notify?: boolean): Promise<void>;
+  /** Check right now and tell the person the result, whatever it is. The host shows the answer. */
+  checkForUpdatesNow?(): Promise<void>;
   /** Zoom the whole window, for the interface-scale setting. */
   setZoomFactor?(factor: number): void;
   /** Mirror the preferences the host acts on (folders, recents cap, encoder threads, GPU). */

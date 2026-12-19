@@ -46,7 +46,7 @@ const WHATS_NEW = [
   'Paint Studio: a new workspace for painting, illustration, textures and frame-by-frame animation.',
   'Paint seamless textures in Tile mode and export PBR maps (normal, height, roughness, AO).',
   'Captions: import SRT or VTT subtitles, restyle them, edit them, and export SRT.',
-  'The product switcher now links to the Nova Cut and Replay.GG websites.',
+  'Update prompts now work, and Settings → General has a Check now button.',
   '125 GL transitions, with adjustable settings and a searchable browser.',
   'Drag titles right in the preview to move them anywhere, with centre snapping.',
 ];

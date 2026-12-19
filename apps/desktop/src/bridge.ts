@@ -25,7 +25,12 @@ import {
   type WindowMenuId,
 } from '@opencut/core';
 
-export class ElectronBridge implements PlatformBridge {
+/*
+ * `Required`, because the optional members are optional for OTHER hosts. The UI calls them with
+ * `?.`, so one left out here is skipped without an error: update checks never ran in 1.0.0-1.1.0
+ * because `setCheckForUpdates` was missing. This makes that a compile error.
+ */
+export class ElectronBridge implements Required<PlatformBridge> {
   readonly platform = 'desktop' as const;
   private api = window.opencut;
 
@@ -164,6 +169,14 @@ export class ElectronBridge implements PlatformBridge {
 
   setLaunchOnStartup(enabled: boolean): Promise<void> {
     return this.api.setLaunchOnStartup(enabled);
+  }
+
+  setCheckForUpdates(enabled: boolean, notify?: boolean): Promise<void> {
+    return this.api.setCheckForUpdates(enabled, notify);
+  }
+
+  checkForUpdatesNow(): Promise<void> {
+    return this.api.checkForUpdatesNow();
   }
 
   setZoomFactor(factor: number): void {

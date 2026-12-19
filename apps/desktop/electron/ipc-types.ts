@@ -131,6 +131,7 @@ export interface OpenCutApi {
   openDataFolder(): Promise<void>;
   setLaunchOnStartup(enabled: boolean): Promise<void>;
   setCheckForUpdates(enabled: boolean, notify?: boolean): Promise<void>;
+  checkForUpdatesNow(): Promise<void>;
   setZoomFactor(factor: number): void;
   /** Mirror the few preferences main needs at IPC time (recents cap, project folder). */
   setHostPrefs(prefs: HostPrefsDTO): void;
@@ -214,6 +215,7 @@ export const CH = {
   openDataFolder: 'settings:openDataFolder',
   setLaunchOnStartup: 'settings:launchOnStartup',
   setCheckForUpdates: 'settings:checkForUpdates',
+  checkForUpdatesNow: 'settings:checkForUpdatesNow',
   setZoomFactor: 'settings:zoomFactor',
   hostPrefs: 'settings:hostPrefs',
 } as const;

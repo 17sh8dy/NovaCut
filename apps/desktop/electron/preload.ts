@@ -78,6 +78,7 @@ const api: OpenCutApi = {
   openDataFolder: () => ipcRenderer.invoke(CH.openDataFolder),
   setLaunchOnStartup: (enabled) => ipcRenderer.invoke(CH.setLaunchOnStartup, enabled),
   setCheckForUpdates: (enabled, notify) => ipcRenderer.invoke(CH.setCheckForUpdates, enabled, notify),
+  checkForUpdatesNow: () => ipcRenderer.invoke(CH.checkForUpdatesNow),
   setZoomFactor: (factor) => ipcRenderer.send(CH.setZoomFactor, factor),
   setHostPrefs: (prefs) => ipcRenderer.send(CH.hostPrefs, prefs),
 };
