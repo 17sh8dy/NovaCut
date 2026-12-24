@@ -104,6 +104,8 @@ export function connectShell(store: AppStore): () => void {
         return s().setView('editor');
       case 'photo':
         return s().setView('photo');
+      case 'paint':
+        return s().setView('paint');
     }
   };
 

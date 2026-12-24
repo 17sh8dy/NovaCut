@@ -84,6 +84,7 @@ function submenus(): Record<MenuId, MenuItemConstructorOptions[]> {
       owned('Home', 'home'),
       owned('Video Editor', 'editor'),
       owned('Photo Editor', 'photo'),
+      owned('Paint Editor', 'paint'),
       { type: 'separator' },
       { role: 'resetZoom' },
       { role: 'zoomIn' },

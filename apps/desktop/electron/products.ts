@@ -54,6 +54,8 @@ const TARGETS: Record<string, Target> = {
   'replay-gg': { kind: 'app', names: ['Replay.gg', 'Replay.GG'], getUrl: 'https://replay-gg-site.shadylabs.workers.dev/' },
   atlas: { kind: 'app', names: ['Atlas'], getUrl: 'https://atlas-website.shadylabs.workers.dev/' },
   vexa: { kind: 'app', names: ['Vexa'], getUrl: 'https://vexa.shadylabs.workers.dev/' },
+  // No website of its own yet, so the public releases page is where to get it.
+  'nova-desktop': { kind: 'app', names: ['Nova Desktop'], getUrl: 'https://github.com/17sh8dy/Nova-Desktop/releases/latest' },
 };
 
 const norm = (s: string): string => s.toLowerCase().replace(/[^a-z0-9]/g, '');

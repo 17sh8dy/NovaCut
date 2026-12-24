@@ -43,6 +43,7 @@ const TIPS = [
 ];
 
 const WHATS_NEW = [
+  'The View menu now lists the Paint Editor, and the product switcher includes Nova Desktop.',
   'Paint Studio: a new workspace for painting, illustration, textures and frame-by-frame animation.',
   'Paint seamless textures in Tile mode and export PBR maps (normal, height, roughness, AO).',
   'Captions: import SRT or VTT subtitles, restyle them, edit them, and export SRT.',

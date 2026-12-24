@@ -15,7 +15,7 @@
  */
 
 import type { LucideIcon } from 'lucide-react';
-import { FileText, Gamepad2, Globe, LifeBuoy, Scissors, Sparkles, Star } from 'lucide-react';
+import { FileText, Gamepad2, Globe, LifeBuoy, Monitor, Scissors, Sparkles, Star } from 'lucide-react';
 import type { OpenProductResult, PlatformBridge } from '@opencut/core';
 
 export type NovaProductKind = 'app' | 'site' | 'soon';
@@ -33,6 +33,7 @@ export const NOVA_APPS: NovaProduct[] = [
   { id: 'replay-gg', label: 'Replay.GG', tagline: 'Record and clip gameplay', icon: Gamepad2, kind: 'app' },
   { id: 'atlas', label: 'Atlas', tagline: 'Your desktop assistant', icon: Sparkles, kind: 'app' },
   { id: 'vexa', label: 'Vexa', tagline: 'Browse the web', icon: Globe, kind: 'app' },
+  { id: 'nova-desktop', label: 'Nova Desktop', tagline: 'Every Nova product in one place', icon: Monitor, kind: 'app' },
   { id: 'nova-games', label: 'Nova Games', tagline: 'Coming soon', icon: Gamepad2, kind: 'soon' },
 ];
 

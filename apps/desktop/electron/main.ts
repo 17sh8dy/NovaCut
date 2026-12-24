@@ -125,6 +125,14 @@ protocol.registerSchemesAsPrivileged([
   { scheme: 'novacut', privileges: { standard: true, secure: true, supportFetchAPI: true, stream: true, bypassCSP: false } },
 ]);
 
+// ── App name ─────────────────────────────────────────────────────────────────
+// Electron takes its name from package.json, which is the workspace name `@opencut/desktop`, and
+// shows it as the title of every window.confirm box. The data folder is derived from that name too,
+// so it is pinned first: renaming alone would leave everyone's settings and recents behind.
+// Must run before the single-instance lock, which lives in that folder.
+app.setPath('userData', app.getPath('userData'));
+app.setName('@NovaCut/desktop');
+
 // ── Single instance ──────────────────────────────────────────────────────────
 // Two copies of an editor over one project is a data-loss bug waiting to happen (last writer
 // wins, silently). A second launch focuses the running window and hands it the file instead.
